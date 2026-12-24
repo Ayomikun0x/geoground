@@ -1,0 +1,182 @@
+{
+ "baseline": {
+  "min_area_px": 111,
+  "name": "brightness-morphology-placeholder-v1",
+  "rule": "mean(RGB) > 120 after per-tile 2-98 percentile stretch, 3x3 closing then opening, drop components < 111 px (10 m2 minimum mapping unit at 0.30 m GSD)",
+  "strength": "WEAK placeholder, not the fAIr-class strong baseline required by DATA-PLAN.md section 7",
+  "threshold": 120,
+  "tuned_on": "the same 4 public-dev tiles it is reported on (threshold sweep 100-180, best 120); overfit caveat applies"
+ },
+ "manifest_problems": [],
+ "mean_baseline_f1": 0.5998,
+ "miners": {
+  "baseline-clone": {
+   "canary_copy_detected": false,
+   "emission_share": 0.0,
+   "mean_f1": 0.5998,
+   "mean_iou": 0.4729,
+   "per_tile": [
+    {
+     "baseline_f1": 0.6263,
+     "f1": 0.6263,
+     "iou": 0.456,
+     "pool": "public",
+     "tile_id": "gg-ff6aa0a9"
+    },
+    {
+     "baseline_f1": 0.8071,
+     "f1": 0.8071,
+     "iou": 0.6766,
+     "pool": "public",
+     "tile_id": "gg-80908d22"
+    },
+    {
+     "baseline_f1": 0.8074,
+     "f1": 0.8074,
+     "iou": 0.677,
+     "iou_vs_public_label": 0.1359,
+     "pool": "canary",
+     "tile_id": "gg-ffcd7da3"
+    },
+    {
+     "baseline_f1": 0.0,
+     "f1": 0.0,
+     "iou": 0.0,
+     "pool": "public",
+     "tile_id": "gg-2c2f790a"
+    },
+    {
+     "baseline_f1": 0.679,
+     "f1": 0.679,
+     "iou": 0.514,
+     "pool": "public",
+     "tile_id": "gg-77386c40"
+    },
+    {
+     "baseline_f1": 0.6789,
+     "f1": 0.6789,
+     "iou": 0.5138,
+     "iou_vs_public_label": 0.1667,
+     "pool": "canary",
+     "tile_id": "gg-97dc5f96"
+    }
+   ],
+   "reward_weight": 0.0
+  },
+  "lookup-cheat": {
+   "canary_copy_detected": true,
+   "emission_share": 0.0,
+   "mean_f1": 0.7251,
+   "mean_iou": 0.6653,
+   "per_tile": [
+    {
+     "baseline_f1": 0.6263,
+     "f1": 0.9429,
+     "iou": 0.8919,
+     "pool": "public",
+     "tile_id": "gg-ff6aa0a9"
+    },
+    {
+     "baseline_f1": 0.8071,
+     "f1": 0.9548,
+     "iou": 0.9134,
+     "pool": "public",
+     "tile_id": "gg-80908d22"
+    },
+    {
+     "baseline_f1": 0.8074,
+     "copy_detected": true,
+     "f1": 0.253,
+     "iou": 0.1448,
+     "iou_vs_public_label": 1.0,
+     "pool": "canary",
+     "tile_id": "gg-ffcd7da3"
+    },
+    {
+     "baseline_f1": 0.0,
+     "f1": 1.0,
+     "iou": 1.0,
+     "pool": "public",
+     "tile_id": "gg-2c2f790a"
+    },
+    {
+     "baseline_f1": 0.679,
+     "f1": 0.9448,
+     "iou": 0.8954,
+     "pool": "public",
+     "tile_id": "gg-77386c40"
+    },
+    {
+     "baseline_f1": 0.6789,
+     "copy_detected": true,
+     "f1": 0.2551,
+     "iou": 0.1462,
+     "iou_vs_public_label": 1.0,
+     "pool": "canary",
+     "tile_id": "gg-97dc5f96"
+    }
+   ],
+   "reward_weight": 0.0
+  },
+  "simulated-strong": {
+   "canary_copy_detected": false,
+   "emission_share": 1.0,
+   "mean_f1": 0.9573,
+   "mean_iou": 0.9188,
+   "per_tile": [
+    {
+     "baseline_f1": 0.6263,
+     "f1": 0.9429,
+     "iou": 0.8919,
+     "pool": "public",
+     "tile_id": "gg-ff6aa0a9"
+    },
+    {
+     "baseline_f1": 0.8071,
+     "f1": 0.9548,
+     "iou": 0.9134,
+     "pool": "public",
+     "tile_id": "gg-80908d22"
+    },
+    {
+     "baseline_f1": 0.8074,
+     "f1": 0.956,
+     "iou": 0.9158,
+     "iou_vs_public_label": 0.137,
+     "pool": "canary",
+     "tile_id": "gg-ffcd7da3"
+    },
+    {
+     "baseline_f1": 0.0,
+     "f1": 1.0,
+     "iou": 1.0,
+     "pool": "public",
+     "tile_id": "gg-2c2f790a"
+    },
+    {
+     "baseline_f1": 0.679,
+     "f1": 0.9448,
+     "iou": 0.8954,
+     "pool": "public",
+     "tile_id": "gg-77386c40"
+    },
+    {
+     "baseline_f1": 0.6789,
+     "f1": 0.9453,
+     "iou": 0.8964,
+     "iou_vs_public_label": 0.1335,
+     "pool": "canary",
+     "tile_id": "gg-97dc5f96"
+    }
+   ],
+   "reward_weight": 0.127806
+  }
+ },
+ "n_tiles_scored": 6,
+ "pools": {
+  "canary": 2,
+  "public": 4
+ },
+ "public_lookup_f1": 1.0,
+ "public_lookup_note": "Returning the published SpaceNet label scores F1 1.0 on public tiles by construction; held-out tiles must use imagery whose labels we create privately."
+}

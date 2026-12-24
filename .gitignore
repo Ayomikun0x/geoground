@@ -1,0 +1,41 @@
+# Wallets / seeds / keys — NEVER commit. Operators create wallets with
+# btcli outside this repo; seed phrases are shown only to them.
+.bittensor/
+wallets/
+wallet/
+*.wallet
+*coldkey*
+*hotkey*
+*mnemonic*
+*seed*.txt
+*.key
+*.pem
+.env
+.env.*
+
+# Private validator data: held-out tiles and ground-truth labels must
+# never be published (publishing them destroys the incentive).
+data/private/
+data/heldout/
+heldout/
+private-labels/
+*.private.json
+manifest.private.json
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Demo media / large binaries (host the demo video separately)
+demo/
+*.mp4
+*.wav
+*.mp3
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

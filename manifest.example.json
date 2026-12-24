@@ -1,0 +1,204 @@
+{
+  "_comment": "EXAMPLE ONLY - fake hashes, no real tiles downloaded. Schema for DATA-PLAN.md section 4. Fields under 'geo', 'truth', 'prior', 'baseline', 'stratum', 'exposure', 'transform' are validator-only and must never appear in the miner payload (DATA-PLAN.md 4.2).",
+  "baseline": {
+    "model_hash_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "model_licence": "VERIFY-ON-MODEL-CARD-BEFORE-USE",
+    "model_name": "EXAMPLE-fair-base-building-effunet",
+    "option": "A_fair_base_model_weights_inference_only",
+    "post_processing": {
+      "min_area_m2": 10,
+      "simplify_tolerance_px": 1
+    },
+    "public_dev_f1_by_stratum": {
+      "dense_informal": null,
+      "formal_residential": null
+    },
+    "threshold": 0.5,
+    "tuned_on": "public_dev_only"
+  },
+  "created": "2026-12-24",
+  "fixture_id": "geoground-fixture-EXAMPLE",
+  "manifest_version": "1.0.0",
+  "miner_view_projection": {
+    "_comment": "The ONLY fields a miner receives per tile (DATA-PLAN.md 4.2). Pool, geo, truth, prior, stratum, transform must not leak.",
+    "fields": [
+      "tile_id",
+      "image",
+      "gsd_m",
+      "imagery_attribution",
+      "task"
+    ]
+  },
+  "pay_bar": "max(baseline_f1, google_f1, osm_f1); reward = max(0, miner_f1 - pay_bar)^2, zeroed on canary copy",
+  "task": "buildings",
+  "tile_spec": {
+    "gsd_m_range": [
+      0.3,
+      0.5
+    ],
+    "min_mapping_unit_m2": 10,
+    "size_px": [
+      512,
+      512
+    ]
+  },
+  "tiles": [
+    {
+      "baseline_f1": null,
+      "exposure": {
+        "max_rounds": null,
+        "retired_reason": null,
+        "rounds_used": 0
+      },
+      "geo": {
+        "aoi_id": "EXAMPLE-public-aoi",
+        "bbox": null,
+        "crs": "EPSG:4326"
+      },
+      "imagery": {
+        "attribution": "The SpaceNet Dataset by SpaceNet Partners, CC BY-SA 4.0 (Maxar imagery)",
+        "capture_date": null,
+        "changes": "cropped to 512x512",
+        "gsd_m": 0.3,
+        "licence": "CC-BY-SA-4.0",
+        "licence_url": "VERIFY-AT-DOWNLOAD",
+        "project_id": "EXAMPLE-AOI",
+        "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "size_px": [
+          512,
+          512
+        ],
+        "source": "SpaceNet2"
+      },
+      "pool": "public",
+      "prior": {
+        "google_f1": null,
+        "osm_f1": null,
+        "public_label_date": null
+      },
+      "split": "dev",
+      "stratum": "formal_residential",
+      "tile_id": "gg-pub-1a2b3c4d",
+      "transform": "none",
+      "truth": {
+        "adjudicated": false,
+        "agreement_iou": null,
+        "annotators": [],
+        "assisted": false,
+        "kind": "source_label",
+        "licence": "CC-BY-SA-4.0",
+        "sha256_commitment": "2222222222222222222222222222222222222222222222222222222222222222"
+      }
+    },
+    {
+      "baseline_f1": 0.74,
+      "exposure": {
+        "max_rounds": 4,
+        "retired_reason": null,
+        "rounds_used": 0
+      },
+      "geo": {
+        "aoi_id": "EXAMPLE-heldout-aoi-VALIDATOR-ONLY",
+        "bbox": null,
+        "crs": "EPSG:4326"
+      },
+      "imagery": {
+        "attribution": "EXAMPLE verbatim from OAM project page, CC BY 4.0",
+        "capture_date": "2026-01-01",
+        "changes": "cropped to 512x512, rot90 applied with truth",
+        "gsd_m": 0.4,
+        "licence": "CC-BY-4.0",
+        "licence_url": "VERIFY-AT-DOWNLOAD",
+        "project_id": "EXAMPLE-OAM-PROJECT-ID-VERIFY-LICENCE",
+        "sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+        "size_px": [
+          512,
+          512
+        ],
+        "source": "HOT/OpenAerialMap"
+      },
+      "pool": "heldout",
+      "prior": {
+        "google_attribution": "Google Open Buildings v3, CC BY 4.0",
+        "google_f1": 0.61,
+        "google_licence_election": "CC-BY-4.0",
+        "osm_attribution": "© OpenStreetMap contributors, ODbL 1.0",
+        "osm_f1": 0.38,
+        "public_label_date": "2023-05-01"
+      },
+      "split": "score",
+      "stratum": "dense_informal",
+      "tile_id": "gg-hld-5e6f7a8b",
+      "transform": "rot90",
+      "truth": {
+        "adjudicated": true,
+        "agreement_iou": 0.92,
+        "annotators": [
+          "annotator-A",
+          "annotator-B"
+        ],
+        "assisted": false,
+        "kind": "private_relabel",
+        "licence": "private-validator-only-not-distributed",
+        "sha256_commitment": "4444444444444444444444444444444444444444444444444444444444444444"
+      }
+    },
+    {
+      "baseline_f1": 0.88,
+      "exposure": {
+        "max_rounds": 4,
+        "retired_reason": null,
+        "rounds_used": 0
+      },
+      "geo": {
+        "aoi_id": "EXAMPLE-canary-aoi-VALIDATOR-ONLY",
+        "bbox": null,
+        "crs": "EPSG:4326"
+      },
+      "imagery": {
+        "attribution": "EXAMPLE verbatim from OAM project page, CC BY 4.0",
+        "capture_date": "2026-01-01",
+        "changes": "cropped to 512x512, flip_h applied with truth; public label left untransformed",
+        "gsd_m": 0.35,
+        "licence": "CC-BY-4.0",
+        "licence_url": "VERIFY-AT-DOWNLOAD",
+        "project_id": "EXAMPLE-OAM-PROJECT-ID-VERIFY-LICENCE",
+        "sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+        "size_px": [
+          512,
+          512
+        ],
+        "source": "HOT/OpenAerialMap"
+      },
+      "pool": "canary",
+      "prior": {
+        "google_attribution": "Google Open Buildings v3, CC BY 4.0",
+        "google_f1": 0.12,
+        "google_licence_election": "CC-BY-4.0",
+        "hard_negative_classes": [
+          "solar_panel_array",
+          "shipping_containers"
+        ],
+        "osm_attribution": "© OpenStreetMap contributors, ODbL 1.0",
+        "osm_f1": 0.1,
+        "public_label_date": "2025-06-01"
+      },
+      "split": "score",
+      "stratum": "hard_negative_dominant",
+      "tile_id": "gg-can-9c0d1e2f",
+      "transform": "flip_h",
+      "truth": {
+        "adjudicated": false,
+        "agreement_iou": 0.95,
+        "annotators": [
+          "annotator-A",
+          "annotator-B"
+        ],
+        "assisted": false,
+        "kind": "canary_transformed",
+        "licence": "private-validator-only-not-distributed",
+        "sha256_commitment": "6666666666666666666666666666666666666666666666666666666666666"
+      }
+    }
+  ]
+}

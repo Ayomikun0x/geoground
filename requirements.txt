@@ -1,0 +1,7 @@
+# GeoGround local protocol, GeoJSON layer, dashboard and tests are
+# pure Python 3.10+ standard library: nothing to install for a dry run.
+#
+# Live testnet neurons only (miner/validator --live):
+bittensor>=8.0
+# Tests (optional; every test file also runs directly with python3):
+# pytest>=8.0
