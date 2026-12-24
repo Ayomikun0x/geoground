@@ -1,0 +1,20 @@
+name: Unpack GeoGround
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack archive to repository root
+        run: |
+          unzip -o geoground-repo-root.zip
+          rm geoground-repo-root.zip
+          rm .github/workflows/unpack.yml
+          rmdir .github/workflows .github 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Unpack GeoGround files to repository root"
+          git push
